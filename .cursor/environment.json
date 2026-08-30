@@ -1,0 +1,17 @@
+{
+  "name": "HHU Design System",
+  "install": "python3 scripts/build_preview_manifest.py && python3 -c \"import json; json.load(open('design-tokens.json')); print('design-tokens.json valid')\"",
+  "terminals": [
+    {
+      "name": "preview-server",
+      "command": "python3 -m http.server 8000 --bind 0.0.0.0",
+      "description": "Serves the repository over HTTP. Open http://localhost:8000/preview/ for the design-system style guide."
+    }
+  ],
+  "ports": [
+    {
+      "name": "preview",
+      "port": 8000
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HHU Design System · 河海大学视觉设计要素体系</title>
+<style>
+  :root {
+    --hhu-blue: #00489d;
+    --hhu-blue-deep: #004098;
+    --hhu-blue-2: #13489d;
+    --hhu-red: #d00a09;
+    --hhu-mixed: #9caCce;
+    --neutral-bg: #e7e6e6;
+    --ink: #16233a;
+    --muted: #5b6b82;
+    --line: #d9dee7;
+    --card: #ffffff;
+    --shadow: 0 1px 3px rgba(16, 35, 58, .08), 0 8px 24px rgba(16, 35, 58, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #f4f6fa;
+    line-height: 1.55;
+  }
+  a { color: var(--hhu-blue); }
+  header.hero {
+    background: linear-gradient(135deg, var(--hhu-blue-deep) 0%, var(--hhu-blue) 55%, var(--hhu-blue-2) 100%);
+    color: #fff;
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 260px; height: 260px;
+    border: 2px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    right: 40px; bottom: -80px;
+    width: 180px; height: 180px;
+    border: 2px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: .5px; }
+  .hero p { margin: 0; opacity: .92; font-size: 16px; }
+  .hero .meta-badges { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    backdrop-filter: blur(2px);
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px; }
+  section { margin-bottom: 44px; }
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 20px; font-weight: 700; color: var(--hhu-blue-deep);
+    margin: 0 0 6px;
+  }
+  .section-title .rule { flex: 1; height: 2px; background: linear-gradient(90deg, var(--hhu-blue), transparent); }
+  .section-sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .grid { display: grid; gap: 16px; }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .swatch {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .swatch .chip { height: 78px; }
+  .swatch .info { padding: 10px 12px; }
+  .swatch .hex { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; font-size: 14px; }
+  .swatch .role { font-size: 12px; color: var(--muted); }
+  .swatch .count { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--hhu-blue-deep); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--hhu-blue); display: inline-block; vertical-align: middle; }
+  .type-sample { color: var(--ink); }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; box-shadow: var(--shadow); min-width: 150px; flex: 1;
+  }
+  .stat .num { font-size: 28px; font-weight: 800; color: var(--hhu-blue); line-height: 1; }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .tile {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .tile .imgwrap {
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    background: repeating-conic-gradient(#f0f1f4 0% 25%, #fafbfc 0% 50%) 50% / 18px 18px;
+  }
+  .tile img { max-width: 100%; max-height: 120px; object-fit: contain; }
+  .tile .cap { font-size: 11px; color: var(--muted); padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .notice { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 12px 16px; border-radius: 10px; font-size: 14px; }
+  .error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 10px; font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; border-top: 1px solid var(--line); }
+  .gallery-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .gallery-controls input {
+    padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; min-width: 220px;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1 id="ds-name">HHU Design System</h1>
+    <p id="ds-desc">河海大学视觉设计要素体系</p>
+    <div class="meta-badges" id="meta-badges"></div>
+  </div>
+</header>
+
+<main>
+  <div id="load-error"></div>
+
+  <section id="sec-colors">
+    <h2 class="section-title">色彩 · Color Tokens <span class="rule"></span></h2>
+    <p class="section-sub">按出现频率排序，从 70 张官方模板幻灯片中提取。</p>
+    <h3 class="section-title" style="font-size:15px">文本主色 Text colors</h3>
+    <div class="grid swatches" id="text-colors"></div>
+    <h3 class="section-title" style="font-size:15px; margin-top:22px">填充/形状色 Shape fill colors</h3>
+    <div class="grid swatches" id="fill-colors"></div>
+    <h3 class="section-title" style="font-size:15px; margin-top:22px">调色板分类 Palette summary</h3>
+    <div class="grid cards" id="palette"></div>
+  </section>
+
+  <section id="sec-type">
+    <h2 class="section-title">字体 · Typography <span class="rule"></span></h2>
+    <p class="section-sub">字体族使用统计与字号层级。</p>
+    <div class="grid cards">
+      <div class="card"><h3>字体族 Font families</h3><table id="fonts-table"></table></div>
+      <div class="card"><h3>字号层级 Font sizes (pt)</h3><table id="sizes-table"></table></div>
+    </div>
+  </section>
+
+  <section id="sec-layout">
+    <h2 class="section-title">版式 · Layout <span class="rule"></span></h2>
+    <p class="section-sub">幻灯片尺寸、平均边距与形状使用。</p>
+    <div class="stat-row" id="layout-stats"></div>
+    <div class="grid cards" style="margin-top:16px">
+      <div class="card"><h3>平均边距 Average margins (cm)</h3><table id="margins-table"></table></div>
+      <div class="card"><h3>形状使用 Shape usage</h3><table id="shapes-table"></table></div>
+    </div>
+  </section>
+
+  <section id="sec-assets">
+    <h2 class="section-title">素材库 · Asset Gallery <span class="rule"></span></h2>
+    <p class="section-sub">去重后从模板中提取的图片素材。</p>
+    <div class="gallery-controls">
+      <input id="asset-filter" type="text" placeholder="按文件名筛选…" />
+      <span class="muted" id="asset-count"></span>
+    </div>
+    <div id="assets-notice"></div>
+    <div class="grid gallery" id="gallery"></div>
+  </section>
+</main>
+
+<footer>
+  HHU Design System · Open Design reference · 数据源 <code>design-tokens.json</code>
+</footer>
+
+<script>
+const el = (t, cls, html) => { const n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Pick readable text color for a swatch background.
+function readableInk(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return '#16233a';
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.6 ? '#16233a' : '#ffffff';
+}
+
+function swatch(hex, role, count) {
+  const s = el('div', 'swatch');
+  const chip = el('div', 'chip');
+  chip.style.background = hex;
+  chip.style.color = readableInk(hex);
+  s.appendChild(chip);
+  const info = el('div', 'info');
+  info.appendChild(el('div', 'hex', esc(hex)));
+  if (role) info.appendChild(el('div', 'role', esc(role)));
+  if (count != null) info.appendChild(el('div', 'count', 'count: ' + count));
+  s.appendChild(info);
+  return s;
+}
+
+function renderColors(colors) {
+  const tc = document.getElementById('text-colors');
+  (colors.text_colors_by_frequency || []).slice(0, 12).forEach(c => tc.appendChild(swatch(c.hex, null, c.count)));
+  const fc = document.getElementById('fill-colors');
+  (colors.shape_fill_colors || []).slice(0, 12).forEach(c => fc.appendChild(swatch(c.hex, null, c.count)));
+  const pal = document.getElementById('palette');
+  const groups = colors.palette_summary || {};
+  const labels = { warm: '暖色 / 强调 Warm', cool: '冷色 / 主色 Cool', neutral: '中性 Neutral' };
+  Object.keys(groups).forEach(g => {
+    const card = el('div', 'card');
+    card.appendChild(el('h3', null, esc(labels[g] || g)));
+    const wrap = el('div');
+    wrap.style.display = 'flex'; wrap.style.flexWrap = 'wrap'; wrap.style.gap = '6px';
+    const seen = new Set();
+    (groups[g] || []).forEach(c => {
+      if (seen.has(c.hex)) return; seen.add(c.hex);
+      const dot = el('div');
+      dot.title = c.hex + (c.role ? ' · ' + c.role : '');
+      dot.style.width = '30px'; dot.style.height = '30px'; dot.style.borderRadius = '6px';
+      dot.style.background = c.hex; dot.style.border = '1px solid rgba(0,0,0,.08)';
+      wrap.appendChild(dot);
+    });
+    card.appendChild(wrap);
+    pal.appendChild(card);
+  });
+}
+
+function renderTypography(typo) {
+  const fonts = typo.fonts || {};
+  const maxTotal = Math.max(1, ...Object.values(fonts).map(f => f.total || 0));
+  const ft = document.getElementById('fonts-table');
+  ft.appendChild(el('tr', null, '<th>Font</th><th>Normal</th><th>Bold</th><th>Total</th>'));
+  Object.entries(fonts).sort((a, b) => (b[1].total || 0) - (a[1].total || 0)).slice(0, 8).forEach(([name, f]) => {
+    const w = Math.round(((f.total || 0) / maxTotal) * 90) + 10;
+    ft.appendChild(el('tr', null,
+      `<td>${esc(name)}</td><td>${f.normal_count || 0}</td><td>${f.bold_count || 0}</td>` +
+      `<td><span class="bar" style="width:${w}px"></span> ${f.total || 0}</td>`));
+  });
+
+  const sizes = typo.font_sizes_pt || [];
+  const maxCount = Math.max(1, ...sizes.map(s => s.count || 0));
+  const st = document.getElementById('sizes-table');
+  st.appendChild(el('tr', null, '<th>Size</th><th>Sample</th><th>Count</th>'));
+  sizes.slice(0, 10).forEach(s => {
+    const px = Math.min(30, Math.max(11, (s.size_pt || 12)));
+    const w = Math.round(((s.count || 0) / maxCount) * 80) + 8;
+    st.appendChild(el('tr', null,
+      `<td><b>${s.size_pt}pt</b></td>` +
+      `<td><span class="type-sample" style="font-size:${px}px">河海 Aa</span></td>` +
+      `<td><span class="bar" style="width:${w}px"></span> ${s.count || 0}</td>`));
+  });
+}
+
+function renderLayout(layout, shapes) {
+  const stats = document.getElementById('layout-stats');
+  const mk = (num, lbl) => { const s = el('div', 'stat'); s.appendChild(el('div', 'num', esc(num))); s.appendChild(el('div', 'lbl', esc(lbl))); return s; };
+  stats.appendChild(mk(layout.slide_size || '—', '幻灯片尺寸 Slide size'));
+  const perSlide = layout.per_slide || [];
+  stats.appendChild(mk(perSlide.length, '分析幻灯片 Slides analyzed'));
+
+  const m = layout.margins_cm || {};
+  const mt = document.getElementById('margins-table');
+  mt.appendChild(el('tr', null, '<th>Edge</th><th>Avg (cm)</th>'));
+  [['Left', 'avg_left'], ['Top', 'avg_top'], ['Right', 'avg_right'], ['Bottom', 'avg_bottom']].forEach(([lbl, k]) => {
+    mt.appendChild(el('tr', null, `<td>${lbl}</td><td>${m[k] != null ? m[k] : '—'}</td>`));
+  });
+
+  const shp = shapes || {};
+  const maxShp = Math.max(1, ...Object.values(shp));
+  const stbl = document.getElementById('shapes-table');
+  stbl.appendChild(el('tr', null, '<th>Shape</th><th>Count</th>'));
+  Object.entries(shp).sort((a, b) => b[1] - a[1]).forEach(([name, c]) => {
+    const w = Math.round((c / maxShp) * 90) + 8;
+    stbl.appendChild(el('tr', null, `<td>${esc(name)}</td><td><span class="bar" style="width:${w}px"></span> ${c}</td>`));
+  });
+}
+
+function renderMeta(meta) {
+  if (meta.name) document.getElementById('ds-name').textContent = meta.name;
+  if (meta.description) document.getElementById('ds-desc').textContent = meta.description;
+  const badges = document.getElementById('meta-badges');
+  const add = (t) => badges.appendChild(el('span', 'badge', esc(t)));
+  if (meta.slide_count != null) add(meta.slide_count + ' 幻灯片');
+  if (meta.total_images != null) add(meta.total_images + ' 图片元素');
+  if (Array.isArray(meta.source_files)) add(meta.source_files.length + ' 源模板');
+}
+
+let allAssets = [];
+function renderGallery(list) {
+  const g = document.getElementById('gallery');
+  g.innerHTML = '';
+  list.slice(0, 300).forEach(a => {
+    const tile = el('div', 'tile');
+    const wrap = el('div', 'imgwrap');
+    const img = el('img');
+    img.loading = 'lazy';
+    img.alt = a.file;
+    img.src = '../assets/' + encodeURIComponent(a.file);
+    wrap.appendChild(img);
+    tile.appendChild(wrap);
+    tile.appendChild(el('div', 'cap', esc(a.file) + (a.size_kb != null ? ` · ${a.size_kb} KB` : '')));
+    g.appendChild(tile);
+  });
+  document.getElementById('asset-count').textContent = `${list.length} 个素材`;
+}
+
+async function loadAssets() {
+  const notice = document.getElementById('assets-notice');
+  try {
+    const res = await fetch('./assets-manifest.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('manifest missing');
+    const data = await res.json();
+    allAssets = data.assets || [];
+    renderGallery(allAssets);
+  } catch (e) {
+    notice.appendChild(el('div', 'notice',
+      '素材清单未生成。请运行 <code>python3 scripts/build_preview_manifest.py</code> 生成 <code>preview/assets-manifest.json</code>。'));
+  }
+}
+
+document.getElementById('asset-filter').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  renderGallery(q ? allAssets.filter(a => a.file.toLowerCase().includes(q)) : allAssets);
+});
+
+async function main() {
+  try {
+    const res = await fetch('../design-tokens.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    renderMeta(d.meta || {});
+    renderColors(d.colors || {});
+    renderTypography(d.typography || {});
+    renderLayout(d.layout || {}, d.shape_usage || {});
+  } catch (e) {
+    document.getElementById('load-error').appendChild(el('div', 'error',
+      '无法加载 <code>design-tokens.json</code>：' + esc(e.message) + '。请通过静态服务器访问本页面（例如 <code>python3 -m http.server 8000</code>）。'));
+  }
+  loadAssets();
+}
+main();
+</script>
+</body>
+</html>
